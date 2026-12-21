@@ -127,7 +127,7 @@ footer{margin:36px 0 40px;color:var(--mute);font-size:13px;max-width:80ch}
 
 <section class="card input">
 <form class="link" id="linkForm">
-<input id="url" type="url" inputmode="url" placeholder="Paste a case link from LawPhil, SC E-Library, jur.ph or ChanRobles" aria-label="Case link">
+<input id="url" type="url" inputmode="url" placeholder="Paste a case link from LawPhil (works best) or the SC E-Library" aria-label="Case link">
 <button id="getLink" class="main" type="submit">Get case text</button>
 </form>
 <p class="or">Or paste the text of the case, or upload a file:</p>
@@ -169,7 +169,7 @@ footer{margin:36px 0 40px;color:var(--mute);font-size:13px;max-width:80ch}
 </section>
 
 <div id="tip" class="hide" role="tooltip"></div>
-<footer>Translations are made with Google Gemini. Text you paste is sent to Google only to translate it, and on Gemini's free tier Google may use it to improve its products, so don't paste anything confidential. Your work is kept only in this browser. A case link is read only from LawPhil, the SC E-Library, sc.judiciary.gov.ph, jur.ph or ChanRobles.</footer>
+<footer>Translations are made with Google Gemini. Text you paste is sent to Google only to translate it, and on Gemini's free tier Google may use it to improve its products, so don't paste anything confidential. Your work is kept only in this browser. Case links work best from LawPhil and the SC E-Library. Some sites, such as jur.ph, block automatic reading; for those, copy the text and paste it.</footer>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -362,6 +362,11 @@ async function fetchLink(){
   try{
     const r=await fetch('/api/fetch-case',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({url})});
     let j={};try{j=await r.json()}catch{}
+    if(j.code==='not_allowed')throw new Error("That link isn't from a supported case site. Use a LawPhil or SC E-Library link, or copy the case text and paste it in the box below.");
+    if(!r.ok&&['upstream','blocked','unreachable','no_text'].includes(j.code)){
+      let host='This site';try{host=new URL(url).hostname.replace(/^www\./,'')}catch{}
+      throw new Error(`${host} blocks automatic reading, or the case couldn't be read from it. Open the case in a new tab, copy everything (Cmd+A, then Cmd+C; Ctrl on Windows) and paste it in the box below. LawPhil links usually work.`);
+    }
     if(!r.ok||!j.text)throw new Error(j.error||(r.status===404?'The link reader was not found. Check that the netlify/functions folder was uploaded.':'Could not get the case ('+r.status+'). Paste the text instead.'));
     $('src').value=j.text;S.src=j.text;snap();
     say(`Got ${j.title||'the case'} (${j.text.length.toLocaleString()} characters). Check that the box holds only the decision, delete anything else, then press Split into sections.`);
