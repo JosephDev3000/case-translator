@@ -7,6 +7,19 @@
 
 const env = (k) => (globalThis.Netlify?.env?.get(k)) ?? (globalThis.process?.env?.[k]);
 const MODEL = () => env("GEMINI_MODEL") || "gemini-3.8-flash";
+// Lighter free model used when the main one is busy (503/500).
+const FALLBACK = () => env("GEMINI_FALLBACK_MODEL") || "gemini-3.5-flash-lite";
+// Word meanings use the lighter model, which has its own free-tier quota,
+// so they don't compete with translations for the main model's limit.
+const WORDS_MODEL = () => env("GEMINI_WORDS_MODEL") || FALLBACK();
+const WORD_SCHEMA = {
+  type: "ARRAY",
+  items: {
+    type: "OBJECT",
+    properties: { term: { type: "STRING" }, meaning: { type: "STRING" }, simpler: { type: "STRING" } },
+    required: ["term", "meaning", "simpler"],
+  },
+};
 const LIMIT = { text: 6000, prev: 1000, word: 60, sentence: 800 };
 
 const LANGS = {
@@ -96,12 +109,12 @@ Reply with ONLY a JSON array with one object with keys:
 const jsonRes = (status, obj) =>
   new Response(JSON.stringify(obj), { status, headers: { "content-type": "application/json" } });
 
-function callGemini(key, prompt, json, withThinking) {
+function callGemini(key, prompt, json, withThinking, model = MODEL()) {
   const generationConfig = { temperature: 0.2 };
-  if (json) generationConfig.responseMimeType = "application/json";
+  if (json) { generationConfig.responseMimeType = "application/json"; generationConfig.responseSchema = WORD_SCHEMA; }
   if (withThinking) generationConfig.thinkingConfig = { thinkingLevel: "low" };
   return fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(MODEL())}:streamGenerateContent?alt=sse`,
+    `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`,
     {
       method: "POST",
       headers: { "content-type": "application/json", "x-goog-api-key": key },
@@ -120,20 +133,32 @@ export default async (req) => {
   const built = buildPrompt(body || {});
   if (!built) return jsonRes(400, { error: "Unknown task." });
 
-  let up = await callGemini(key, built.prompt, built.json, true);
+  const first = built.json ? WORDS_MODEL() : MODEL();
+  const second = built.json ? MODEL() : FALLBACK();
+  let up = await callGemini(key, built.prompt, built.json, true, first);
   if (up.status === 400) {
     // Some models reject thinkingConfig: try once without it.
-    up = await callGemini(key, built.prompt, built.json, false);
+    console.log("Gemini 400 with thinking on", first, (await up.text().catch(() => "")).slice(0, 300));
+    up = await callGemini(key, built.prompt, built.json, false, first);
+  }
+  if ([429, 500, 503, 504].includes(up.status) && second !== first) {
+    // That model is busy or out of free quota: wait a moment, then try the other one.
+    console.log("Gemini", up.status, "on", first, "trying", second);
+    await new Promise((r) => setTimeout(r, 1500));
+    up = await callGemini(key, built.prompt, built.json, false, second);
   }
   if (!up.ok) {
     const detail = await up.text().catch(() => "");
-    const code = up.status === 429 ? "rate_limited" : up.status === 403 || up.status === 401 ? "bad_key" : "upstream";
+    const code = up.status === 429 ? "rate_limited"
+      : up.status === 403 || up.status === 401 ? "bad_key"
+      : up.status >= 500 ? "busy" : "upstream";
     const msg = code === "rate_limited"
       ? "The free Gemini limit was reached. Wait a minute and try again."
       : code === "bad_key" ? "The Gemini API key was refused. Check GEMINI_API_KEY in Netlify."
+      : code === "busy" ? "Gemini is busy right now."
       : "Gemini returned an error (" + up.status + ").";
     console.log("Gemini error", up.status, detail.slice(0, 500));
-    return jsonRes(up.status === 429 ? 429 : 502, { error: msg, code });
+    return jsonRes(up.status === 429 ? 429 : code === "busy" ? 503 : 502, { error: msg, code });
   }
   // Pass Gemini's event stream straight to the page, which reads it.
   return new Response(up.body, {

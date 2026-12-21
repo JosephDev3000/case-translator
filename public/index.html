@@ -5,73 +5,133 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Philippine case translator</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>try{const t=localStorage.getItem('ct-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111318);--ink:light-dark(#15171c,#e9eaee);--mute:light-dark(#5b5f6a,#a3a7b2);--line:light-dark(#dcdde2,#2c2f38);--blue:#0038a8;--band:light-dark(#0038a8,#0b2a6e);--red:#ce1126;--sun:#fcd116;--card:light-dark(#f4f5f8,#191c23);--tl:light-dark(#fffdf2,#1b1a12)}
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f6f3,#0e1014);--paper:light-dark(#ffffff,#16191f);--ink:light-dark(#1d2026,#e4e6ea);--mute:light-dark(#6a6f79,#959ba6);
+--line:light-dark(#e6e5e0,#252a33);--soft:light-dark(#f1f1ed,#1c2028);--accent:light-dark(#1f4fbf,#86a6ff);--accent-ink:#fff;
+--red:light-dark(#d1242f,#ff6b6b);--tint:light-dark(#fbfaf5,#181b22);--shadow:light-dark(0 1px 2px rgba(20,20,30,.04),0 1px 2px rgba(0,0,0,.4));--fs:17px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
-header{background:var(--band);color:#fff;padding:28px 16px 30px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
-header .wrap{padding:0}
-h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 10px;font-weight:700}
-header p{margin:0;max-width:68ch;color:#dfe6f7}
-.steps{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px;padding:0;list-style:none;font-size:15px}
-.steps li{display:flex;gap:8px;align-items:center}
-.steps b{display:inline grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--sun);color:#15171c;font-size:14px}
-.note{background:light-dark(#fff3f4,#2a1418);border-inline-start:4px solid var(--red);padding:12px 16px;margin:20px 0;border-radius:4px;font-size:15px}
-.input{display:grid;gap:12px;margin:20px 0}
-textarea{width:100%;min-height:200px;font:16px/1.5 "Source Serif 4",Georgia,serif;padding:14px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);resize:vertical}
-.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-button,select,.file{font:500 16px "Hanken Grotesk",sans-serif;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-button.main{background:var(--blue);color:#fff;border-color:var(--blue)}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:-.01em}
+.brand svg{flex:none}
+.hero{padding:44px 20px 8px}
+h1{font-size:clamp(30px,4.4vw,44px);line-height:1.1;letter-spacing:-.02em;margin:0 0 12px;font-weight:700}
+.hero p{margin:0;max-width:64ch;color:var(--mute);font-size:17px}
+.steps{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;padding:0;list-style:none;font-size:14.5px}
+.steps li{display:flex;gap:8px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 6px}
+.steps b{display:inline grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:12.5px}
+.note{display:flex;gap:12px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-inline-start:3px solid var(--red);padding:14px 16px;margin:28px 0 18px;border-radius:10px;font-size:14.5px;color:var(--mute)}
+.note strong{color:var(--ink)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:20px}
+.input{display:grid;gap:14px;margin:0 0 28px}
+textarea{width:100%;min-height:200px;font:15.5px/1.7 Inter,system-ui,sans-serif;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);resize:vertical}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,select,.file{font:500 15px Inter,system-ui,sans-serif;min-height:42px;padding:0 15px;border-radius:9px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+button:hover,select:hover,.file:hover{border-color:color-mix(in srgb,var(--ink) 25%,var(--line))}
+button.main{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+:root[data-theme=dark] button.main{color:#0e1014}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) button.main{color:#0e1014}}
 button.stop{background:var(--red);color:#fff;border-color:var(--red)}
+button.ghost{border-color:transparent;background:none}
 button:disabled{opacity:.5;cursor:default}
-button:focus-visible,select:focus-visible,textarea:focus-visible,.file:focus-within{outline:3px solid var(--sun);outline-offset:2px}
+button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible,.file:focus-within{outline:2px solid var(--accent);outline-offset:2px}
 .file{display:inline-flex;align-items:center;gap:6px}
 .file input{position:absolute;opacity:0;width:1px;height:1px}
-.status{color:var(--mute);font-size:15px}
-.meter{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:6px 0 0}
-.meter i{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
-.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 20px;position:sticky;top:0;background:var(--bg);padding:10px 0;border-bottom:2px solid var(--ink);font-weight:700;z-index:1}
-.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 20px;padding:16px 0;border-bottom:1px solid var(--line)}
-.sec .en,.sec .tl{font:16.5px/1.6 "Source Serif 4",Georgia,serif;white-space:pre-wrap;overflow-wrap:break-word}
-.sec .tl{background:var(--tl);padding:10px 12px;border-radius:4px}
-.sec .tl.wait{color:var(--mute);font-style:italic}
-.sec .tl.err{color:var(--red)}
-.sec .ctl{grid-column:1/-1;display:flex;gap:10px;align-items:center;color:var(--mute);font-size:14px}
-.sec .ctl button{min-height:36px;font-size:14px;padding:0 12px}
-mark.t{background:none;color:inherit;text-decoration:underline dotted light-dark(#0038a8,#8fb0ff) 2px;text-underline-offset:3px;cursor:help;border-radius:2px}
-mark.t:hover,mark.t:focus{background:light-dark(#e6edfb,#22305a);outline:none}
-#tip{position:fixed;z-index:9;max-width:min(380px,calc(100vw - 24px));background:light-dark(#fff,#20232c);color:var(--ink);border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:6px;padding:12px 30px 12px 14px;box-shadow:0 8px 28px rgba(0,0,0,.25);font-size:15px;line-height:1.45}
-#tip h4{margin:0 0 4px;font-size:16px}
-#tip p{margin:6px 0 0}
-#tip .lab{font-weight:700;color:var(--mute);font-size:13px;display:block}
-#tip .x{position:absolute;top:4px;right:4px;min-height:32px;padding:0 10px;border:0;background:none;font-size:18px}
-.hint{font-size:14px;color:var(--mute);margin:10px 0 0}
-footer{margin:40px 0 30px;color:var(--mute);font-size:14px}
-a{color:light-dark(#0038a8,#8fb0ff)}
+.link{display:flex;flex-wrap:wrap;gap:8px}
+.link input{flex:1 1 280px;font:15.5px Inter,system-ui,sans-serif;min-height:46px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink)}
+.link button{min-height:46px}
+.or{color:var(--mute);font-size:13.5px;margin:0}
+.status{color:var(--mute);font-size:14px}
+.status:empty{display:none}
+.hint{font-size:13.5px;color:var(--mute);margin:0}
+.tools{position:sticky;top:60px;z-index:4;display:grid;gap:10px;padding:14px 16px;margin-bottom:18px}
+.tools .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:38px;padding:0 12px;font-size:14px;background:var(--paper)}
+.seg button+button{border-inline-start:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--soft);color:var(--accent);font-weight:600}
+.meter{height:4px;background:var(--soft);border-radius:2px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 40px;padding:0 28px 8px;font-size:12.5px;font-weight:600;color:var(--mute);text-transform:none}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 40px;margin:0 0 18px;padding:22px 28px 28px;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);position:relative}
+.sec::after{content:"";position:absolute;top:64px;bottom:28px;left:50%;border-left:1px solid var(--line)}
+.sec .en,.sec .tl{font-size:var(--fs);line-height:1.8;overflow-wrap:break-word;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.sec .en p,.sec .tl p{margin:0 0 1em}
+.sec .en p:last-child,.sec .tl p:last-child{margin:0}
+.sec p.h{text-align:center;font-style:italic;margin:1.2em 0 1em}
+.sec p.cap{text-align:center;font-weight:600;letter-spacing:.02em}
+.sup,sup.fn{color:var(--red);font-size:.66em;font-weight:600;vertical-align:super;line-height:0;margin-inline:1px}
+.sec .tl.wait{color:var(--mute);font-style:italic;text-align:start}
+.sec .tl.err{color:var(--red);text-align:start}
+.sec .tl:not(.wait):not(.err){white-space:normal}
+.sec .tl.live{white-space:pre-wrap}
+.sec .ctl{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--mute);font-size:13px;padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.sec .ctl b{color:var(--ink);font-weight:600;margin-inline-end:4px}
+.sec .ctl button{min-height:32px;font-size:13px;padding:0 11px;border-radius:7px}
+.gls{font-size:12.5px;margin-inline-start:auto}.gls.err{color:var(--red)}
+#list.v-tl .sec,#list.v-en .sec,#list.v-tl+.x{grid-template-columns:minmax(0,1fr)}
+#list.v-tl .sec::after,#list.v-en .sec::after{display:none}
+#list.v-tl .en,#list.v-en .tl{display:none}
+#list.v-tl .sec,#list.v-en .sec{max-width:780px;margin-inline:auto;padding-inline:clamp(20px,5vw,56px)}
+.cols.v-tl,.cols.v-en{display:none}
+mark.t{background:none;color:inherit;text-decoration:underline dotted var(--accent) 1.5px;text-underline-offset:4px;cursor:help;border-radius:3px}
+mark.t:hover,mark.t:focus{background:color-mix(in srgb,var(--accent) 14%,transparent);outline:none}
+#tip{position:fixed;z-index:9;max-width:min(360px,calc(100vw - 24px));background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px 34px 14px 16px;box-shadow:0 12px 32px rgba(0,0,0,.18);font-size:14.5px;line-height:1.5}
+#tip h4{margin:0 0 6px;font-size:15.5px}
+#tip p{margin:8px 0 0}
+#tip .lab{font-weight:600;color:var(--mute);font-size:12px;display:block}
+#tip .x{position:absolute;top:6px;right:6px;min-height:30px;padding:0 9px;border:0;background:none;font-size:17px}
+footer{margin:36px 0 40px;color:var(--mute);font-size:13px;max-width:80ch}
 .hide{display:none!important}
-@media(max-width:700px){.cols{display:none}.sec{grid-template-columns:minmax(0,1fr)}.sec .en::before{content:"English";display:block;font:700 13px "Hanken Grotesk";color:var(--mute)}.sec .tl::before{content:attr(data-lang);display:block;font:700 13px "Hanken Grotesk";color:var(--mute);font-style:normal}}
+#theme{display:inline-flex;align-items:center;gap:8px;min-height:38px;font-size:14px}
+#theme .sun{display:none}
+:root[data-theme=dark] #theme .sun{display:block}:root[data-theme=dark] #theme .moon{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #theme .sun{display:block}:root:not([data-theme=light]) #theme .moon{display:none}}
+@media(max-width:760px){
+ .cols{display:none}.sec{grid-template-columns:minmax(0,1fr);padding:18px 18px 22px}.sec::after{display:none}
+ .sec .en::before,.sec .tl::before{display:block;font-size:12px;font-weight:600;color:var(--mute);margin-bottom:6px;text-align:start;font-style:normal}
+ .sec .en::before{content:"English"}.sec .tl::before{content:attr(data-lang)}
+ .sec .tl{border-top:1px dashed var(--line);padding-top:12px}
+ .sec .en,.sec .tl{text-align:start}
+ .tools{position:static}
+}
 @media(prefers-reduced-motion:reduce){.meter i{transition:none}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-<h1>Philippine case translator</h1>
-<p>Translate Supreme Court and other Philippine decisions from English to Tagalog or a regional language such as Ilocano, Bisaya or Bikol, section by section, without losing the ruling's meaning. Legal terms, case names and citations stay intact.</p>
-<ol class="steps">
-<li><b>1</b>Copy a case from the <a style="color:#fff" href="https://elibrary.judiciary.gov.ph/">SC E-Library</a> or <a style="color:#fff" href="https://lawphil.net/">LawPhil</a></li>
-<li><b>2</b>Paste it or upload a .txt or PDF</li>
-<li><b>3</b>Translate and compare side by side</li>
-</ol>
+<header class="top"><div class="wrap">
+<div class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="var(--accent)"/><path d="M13 6v14M8 9h10M6 15l2.5-6 2.5 6M15 15l2.5-6 2.5 6M5.5 15h5.5M14.5 15h5.5M10 20h6" stroke="var(--paper)" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Case Translator</div>
+<button id="theme" class="ghost" type="button" aria-label="Switch light or dark mode"><svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span id="themeLabel">Dark mode</span></button>
 </div></header>
 
-<main class="wrap">
-<div class="note"><strong>Check before you rely on it.</strong> This is an AI translation to help with understanding. It is not an official translation and not legal advice. Have a lawyer or a fluent bilingual reader check any translation you will use in court, school or practice.</div>
+<section class="hero wrap">
+<h1>Read Philippine cases in your own language</h1>
+<p>Translate Supreme Court and other Philippine decisions from English to Tagalog or a regional language such as Ilocano, Bisaya or Bikol, without losing the ruling's meaning. Case names, citations and legal terms stay intact.</p>
+<ol class="steps">
+<li><b>1</b>Find a case on the&nbsp;<a href="https://elibrary.judiciary.gov.ph/">SC E-Library</a>&nbsp;or&nbsp;<a href="https://lawphil.net/">LawPhil</a></li>
+<li><b>2</b>Paste its link or text, or upload a file</li>
+<li><b>3</b>Translate and read side by side</li>
+</ol>
+</section>
 
-<section class="input">
-<textarea id="src" placeholder="Paste the full TEXT of the case here, not the link. Open the case page, select all (Ctrl+A or Cmd+A), copy, and paste." aria-label="Case text in English"></textarea>
+<main class="wrap">
+<div class="note"><span><strong>Check before you rely on it.</strong> This is an AI translation to help with understanding. It is not an official translation and not legal advice. Have a lawyer or a fluent bilingual reader check any translation you will use in court, school or practice.</span></div>
+
+<section class="card input">
+<form class="link" id="linkForm">
+<input id="url" type="url" inputmode="url" placeholder="Paste a case link from LawPhil, SC E-Library, jur.ph or ChanRobles" aria-label="Case link">
+<button id="getLink" class="main" type="submit">Get case text</button>
+</form>
+<p class="or">Or paste the text of the case, or upload a file:</p>
+<textarea id="src" placeholder="Paste the full text of the case here." aria-label="Case text in English"></textarea>
 <div class="bar">
 <label class="file">Upload .txt or PDF<input id="file" type="file" accept=".txt,.pdf,text/plain,application/pdf"></label>
 <select id="lang" aria-label="Translate into"></select>
@@ -87,22 +147,29 @@ a{color:light-dark(#0038a8,#8fb0ff)}
 </section>
 
 <section id="work" class="hide">
+<div class="card tools">
+<div class="row">
 <div class="bar">
 <button id="all" class="main">Translate all sections</button>
 <button id="stop" class="stop hide">Stop</button>
 <button id="copy">Copy translation</button>
 <button id="copyBoth">Copy both</button>
 <button id="dl" class="hide">Download .txt</button>
-<span id="prog" class="status"></span>
+</div>
+<div class="bar">
+<div class="seg" role="group" aria-label="Show"><button data-view="both" aria-pressed="true">Side by side</button><button data-view="tl" aria-pressed="false">Translation</button><button data-view="en" aria-pressed="false">English</button></div>
+<div class="seg" role="group" aria-label="Text size"><button id="fsDown" aria-label="Smaller text">A−</button><button id="fsUp" aria-label="Larger text">A+</button></div>
+</div>
 </div>
 <div class="meter"><i id="bar"></i></div>
-<p class="hint">Hover or tap an <mark class="t" style="cursor:default">underlined English term</mark> to see a plain-English meaning and simpler English words for it. Double-click any other word to have it explained in English.</p>
-<div class="cols" style="margin-top:14px"><div>English (original)</div><div id="tlHead">Tagalog</div></div>
+<div class="row"><span id="prog" class="status"></span><p class="hint">Hover or tap an <mark class="t" style="cursor:default">underlined term</mark> for a plain-English meaning. Double-click any other word to have it explained.</p></div>
+</div>
+<div class="cols" id="cols"><div>English (original)</div><div id="tlHead">Tagalog</div></div>
 <div id="list"></div>
 </section>
 
 <div id="tip" class="hide" role="tooltip"></div>
-<footer>Translations are made with Google Gemini. Text you paste is sent to Google only to translate it, and on Gemini's free tier Google may use it to improve its products, so don't paste anything confidential. Your work is kept only in this browser. The page does not fetch cases from other sites.</footer>
+<footer>Translations are made with Google Gemini. Text you paste is sent to Google only to translate it, and on Gemini's free tier Google may use it to improve its products, so don't paste anything confidential. Your work is kept only in this browser. A case link is read only from LawPhil, the SC E-Library, sc.judiciary.gov.ph, jur.ph or ChanRobles.</footer>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -110,7 +177,7 @@ a{color:light-dark(#0038a8,#8fb0ff)}
 <script>
 {
 const $=i=>document.getElementById(i);
-const MAX=2500;
+const MAX=8000;
 const LANGS=[
  {v:'tl',n:'Tagalog (Filipino)',k:'Tagalog'},
  {v:'ilo',n:'Ilocano (Iloko)',k:'Ilocano'},
@@ -147,10 +214,10 @@ function chunk(text){
 function render(){
   $('work').classList.toggle('hide',!S.secs.length);
   $('list').innerHTML=S.secs.map((s,i)=>`<div class="sec" id="s${i}">
-<div class="ctl">Section ${i+1} of ${S.secs.length}<button data-i="${i}">${s.tl?'Translate again':'Translate this'}</button></div>
+<div class="ctl"><b>Section ${i+1}</b>of ${S.secs.length}<button data-i="${i}">${s.tl?'Translate again':'Translate this'}</button><span class="gls" id="g${i}"></span></div>
 <div class="en">${mark(s.en,s.gl,i)}</div>
 <div data-lang="${esc(L(s.lang||S.lang).k)}" class="tl ${s.st==='err'?'err':s.tl?'':'wait'}">${s.tl?mark(s.tl,s.gl,i):esc(s.st==='err'?s.msg:s.st==='busy'?'Translating…':'Not translated yet')}</div></div>`).join('');
-  progress();langUi();
+  S.secs.forEach((s,i)=>glsUi(i));progress();langUi();
 }
 function langUi(){
   const l=L(S.lang);$('tlHead').textContent=l.k+' translation';
@@ -180,7 +247,7 @@ async function ask(body,{signal,onText}={}){
   if(!r.ok){
     let j={};try{j=await r.json()}catch{}
     const e=new Error(j.error||(r.status===404?'The translator function was not found. Check that the site was deployed with its netlify folder.':'Server error '+r.status));
-    e.code=j.code||(r.status===404?'no_server':'');throw e;
+    e.code=j.code||(r.status===404?'no_server':r.status>=500?'busy':'');throw e;
   }
   const rd=r.body.getReader(),dec=new TextDecoder();let buf='',text='',finish='';
   const line=l=>{
@@ -204,8 +271,10 @@ async function askRetry(body,opts,label){
   for(let n=0;;n++){
     try{return await ask(body,opts)}
     catch(e){
-      if(e?.code!=='rate_limited'||n>=3||opts?.signal?.aborted)throw e;
-      const s=[20,40,60][n];say(`The free Gemini limit was reached${label?' while '+label:''}. Trying again in ${s} seconds…`);
+      const busy=e?.code==='busy';
+      if(!(busy||e?.code==='rate_limited')||n>=2||opts?.signal?.aborted)throw e;
+      const s=busy?[10,30][n]:[30,60][n];
+      say(busy?`Gemini is busy${label?' while '+label:''}. Retrying in ${s} seconds…`:`The free Gemini limit was reached${label?' while '+label:''}. Trying again in ${s} seconds…`);
       await wait(s*1000,opts?.signal);say('');
     }
   }
@@ -217,15 +286,22 @@ async function translate(i,signal){
   const prev=i>0&&S.secs[i-1].tl&&S.secs[i-1].lang===S.lang?S.secs[i-1].tl.slice(-800):'';
   try{
     const r=await askRetry({task:'translate',text:s.en,lang:S.lang,style:S.style,index:i+1,total:S.secs.length,prev},{signal,onText:text=>{
-      const el=document.querySelector(`#s${i} .tl`);if(el){el.className='tl';el.textContent=text}
+      const el=document.querySelector(`#s${i} .tl`);if(el){el.className='tl live';el.textContent=text.split(/\n?\s*={3}\s*WORDS/i)[0]}
     }},`translating section ${i+1}`);
-    let t=(r.text||'').trim();
+    const parts=(r.text||'').split(/\n?\s*={3}\s*WORDS\s*={3}\s*\n?/i);
+    let t=parts[0].trim();
     if(r.truncated)t+='\n\n[The translation was cut off. Press "Translate again".]';
     setTl(i,t,'done');
-    say('');glossary(i);return true;
+    say('');
+    try{
+      if(!parts[1])throw new Error('the word list was missing from the answer');
+      setWords(i,parseJson(parts[1]));
+    }catch(err){s.gst='err';s.gmsg=err.message+'.';glsUi(i);snap()}
+    return true;
   }catch(e){
     if(signal?.aborted||e?.name==='AbortError'){setTl(i,'','idle');return false}
-    const msg=e?.code==='rate_limited'?'The free Gemini limit was reached. Wait a few minutes, then try this section again.'
+    const msg=e?.code==='daily_quota'?e.message:e?.code==='rate_limited'?'The free Gemini limit was reached. Wait a few minutes, then try this section again.'
+      :e?.code==='busy'?'Gemini is still busy after several tries. Wait a few minutes, then press Translate all sections again. Finished sections are kept.'
       :'Translation failed: '+(e?.message||'unknown error');
     setTl(i,'','err',msg);say(msg);
     return 'stop';
@@ -277,6 +353,22 @@ $('file').addEventListener('change',async e=>{
   }catch(err){say('Could not read the file: '+err.message)}
   e.target.value='';
 });
+async function fetchLink(){
+  const url=$('url').value.trim();if(!url){say('Paste a case link first.');$('url').focus();return}
+  if(location.protocol==='file:'){say('Getting a case from a link only works on your Netlify site or with "netlify dev".');return}
+  if(S.src.trim()&&!$('getLink').dataset.ok){$('getLink').dataset.ok=1;$('getLink').textContent='Replace text';say('This will replace the text in the box. Press Replace text to continue.');return}
+  delete $('getLink').dataset.ok;$('getLink').textContent='Get case text';
+  const b=$('getLink');b.disabled=true;say('Getting the case text…');
+  try{
+    const r=await fetch('/api/fetch-case',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({url})});
+    let j={};try{j=await r.json()}catch{}
+    if(!r.ok||!j.text)throw new Error(j.error||(r.status===404?'The link reader was not found. Check that the netlify/functions folder was uploaded.':'Could not get the case ('+r.status+'). Paste the text instead.'));
+    $('src').value=j.text;S.src=j.text;snap();
+    say(`Got ${j.title||'the case'} (${j.text.length.toLocaleString()} characters). Check that the box holds only the decision, delete anything else, then press Split into sections.`);
+  }catch(e){say(e.message)}
+  finally{b.disabled=false}
+}
+$('linkForm').addEventListener('submit',e=>{e.preventDefault();fetchLink()});
 $('src').addEventListener('input',()=>{S.src=$('src').value;snap()});
 $('lang').innerHTML=LANGS.map(l=>`<option value="${l.v}">${l.n}</option>`).join('');
 $('style').addEventListener('change',()=>{S.style=$('style').value;snap()});
@@ -285,7 +377,7 @@ $('lang').addEventListener('change',()=>{S.lang=$('lang').value;langUi();progres
 $('split').addEventListener('click',()=>{
   const t=$('src').value.trim();
   if(!t){say('Paste a case or upload a file first.');return}
-  if(/^https?:\/\/\S+$/i.test(t)){say('That is a link. This page cannot open websites. Open the link in a new tab, select all the case text (Ctrl+A or Cmd+A), copy it, and paste the text here.');return}
+  if(/^https?:\/\/\S+$/i.test(t)){$('url').value=t;$('src').value='';S.src='';fetchLink();return}
   if(S.secs.some(s=>s.tl)&&!$('split').dataset.ok){$('split').dataset.ok=1;$('split').textContent='Split again (clears translations)';say('Splitting again will clear the translations below. Press the button again to confirm.');return}
   delete $('split').dataset.ok;$('split').textContent='Split into sections';
   S.secs=chunk(t).map(en=>({en,tl:'',st:'idle'}));
@@ -315,14 +407,22 @@ $('dl').addEventListener('click',()=>{
 });
 
 const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-function mark(text,gl,i){
+function mark(text,gl,i){return paras(markTerms(text,gl,i))}
+function paras(h){
+  return h.replace(/\r/g,'').split(/\n\s*\n+/).map(p=>p.trim()).filter(Boolean).map(p=>{
+    const plain=p.replace(/<[^>]+>/g,'');
+    const cls=plain.length<70&&!/[.;:,]$/.test(plain)&&!/\n/.test(plain)?(plain===plain.toUpperCase()&&/[A-Z]/.test(plain)?' class="cap"':' class="h"'):'';
+    return `<p${cls}>${p.replace(/\n/g,'<br>').replace(/\[(\d{1,3})\]/g,'<sup class="fn">[$1]</sup>')}</p>`;
+  }).join('');
+}
+function markTerms(text,gl,i){
   const h=esc(text);
   if(!gl||!gl.length)return h;
   const terms=gl.map((g,k)=>({k,t:esc(g.term)})).filter(x=>x.t.length>1).sort((a,b)=>b.t.length-a.t.length);
   if(!terms.length)return h;
-  const map=new Map(terms.map(x=>[x.t.toLowerCase(),x.k]));
-  const re=new RegExp('(?<![\\p{L}\\p{N}])('+terms.map(x=>reEsc(x.t)).join('|')+')(?![\\p{L}\\p{N}])','giu');
-  return h.replace(re,m=>{const k=map.get(m.toLowerCase());return k===undefined?m:`<mark class="t" tabindex="0" data-s="${i}" data-k="${k}">${m}</mark>`});
+  const norm=s=>s.toLowerCase().replace(/\s+/g,' ');const map=new Map(terms.map(x=>[norm(x.t),x.k]));
+  const re=new RegExp('(?<![\\p{L}\\p{N}])('+terms.map(x=>reEsc(x.t).replace(/\s+/g,'(?:[ \\t]+|[ \\t]*\\n[ \\t]*)')).join('|')+')(?![\\p{L}\\p{N}])','giu');
+  return h.replace(re,m=>{const k=map.get(norm(m));return k===undefined?m:`<mark class="t" tabindex="0" data-s="${i}" data-k="${k}">${m}</mark>`});
 }
 function refresh(i){
   const s=S.secs[i],el=document.getElementById('s'+i);if(!el)return;
@@ -330,19 +430,45 @@ function refresh(i){
   if(s.tl&&s.st==='done')el.querySelector('.tl').innerHTML=mark(s.tl,s.gl,i);
 }
 function parseJson(t){
-  const a=t.indexOf('['),b=t.lastIndexOf(']');
-  if(a<0||b<a)throw new Error('no list');
-  return JSON.parse(t.slice(a,b+1));
+  let v;
+  try{v=JSON.parse(t.trim().replace(/^```(?:json)?\s*|\s*```$/g,''))}
+  catch{const a=t.indexOf('['),b=t.lastIndexOf(']');if(a<0||b<a)throw new Error('the answer was not a word list');v=JSON.parse(t.slice(a,b+1))}
+  if(!Array.isArray(v)&&v&&typeof v==='object')v=Object.values(v).find(Array.isArray)||[v];
+  if(!Array.isArray(v))throw new Error('the answer was not a word list');
+  return v;
 }
-async function glossary(i){
+const pick=(o,...k)=>{for(const x of k){const y=Object.keys(o).find(z=>z.toLowerCase()===x);if(y&&o[y]!=null)return String(o[y])}return ''};
+function glsUi(i){
+  const s=S.secs[i],el=$('g'+i);if(!el||!s)return;
+  el.className='gls'+(s.gst==='err'?' err':'');
+  if(s.gst==='busy')el.textContent='Finding hard words…';
+  else if(s.gst==='err')el.innerHTML=`Word meanings didn't load: ${esc(s.gmsg||'unknown error')} <button data-g="${i}">Retry</button>`;
+  else if(s.gst==='ok')el.innerHTML=s.gn?`${s.gn} hard word${s.gn>1?'s':''} underlined`:`No hard words matched the text. <button data-g="${i}">Try again</button>`;
+  else el.innerHTML=s.tl&&!(s.gl&&s.gl.length)?`<button data-g="${i}">Find hard words</button>`:'';
+}
+function setWords(i,list){
   const s=S.secs[i];
-  try{
-    const r=await askRetry({task:'glossary',text:s.en},{},'');
-    const gl=parseJson(r.text).filter(g=>g&&typeof g.term==='string'&&g.term.trim()).map(g=>({term:g.term.trim(),meaning:String(g.meaning||''),simpler:String(g.simpler||'')}));
-    if(S.secs[i]!==s)return;
-    s.gl=gl;refresh(i);snap();
-  }catch(e){/* the glossary is optional; the section still shows */}
+  s.gl=list.filter(g=>g&&typeof g==='object').map(g=>({term:pick(g,'term','word','phrase').trim(),meaning:pick(g,'meaning','definition','explanation'),simpler:pick(g,'simpler','synonyms','simple','simpler_words')})).filter(g=>g.term.length>1);
+  refresh(i);
+  s.gn=new Set([...document.querySelectorAll(`#s${i} .en mark.t`)].map(m=>m.dataset.k)).size;
+  s.gst='ok';glsUi(i);snap();
 }
+let gQueue=Promise.resolve();
+function glossary(i){gQueue=gQueue.then(()=>glossaryNow(i)).catch(()=>{});return gQueue}
+async function glossaryNow(i){
+  const s=S.secs[i];if(!s)return;
+  s.gst='busy';glsUi(i);
+  try{
+    const r=await askRetry({task:'glossary',text:s.en},{},'finding hard words');
+    if(S.secs[i]!==s)return;
+    setWords(i,parseJson(r.text));return;
+  }catch(e){
+    console.warn('Glossary failed for section',i+1,e);
+    s.gst='err';s.gmsg=e?.code==='daily_quota'?e.message:e?.code==='rate_limited'?'the free Gemini limit was reached. Wait a minute, then retry.':e?.code==='busy'?'Gemini is busy. Retry in a minute.':(e?.message||'unknown error');
+  }
+  glsUi(i);snap();
+}
+$('list').addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(b)glossary(+b.dataset.g)});
 const tip=$('tip');let tipFor=null,hideT=0;
 function showTip(anchor,html){
   clearTimeout(hideT);tipFor=anchor;tip.innerHTML=html+'<button class="x" aria-label="Close">×</button>';tip.classList.remove('hide');
@@ -382,15 +508,30 @@ $('list').addEventListener('dblclick',async e=>{
   showTip(anchor,`<h4>${esc(word)}</h4><p>Explaining…</p>`);
   try{
     const res=await ask({task:'explain',word,sentence:ctx});
-    const g=parseJson(res.text)[0]||{};
+    const g0=parseJson(res.text)[0]||{};const g={meaning:pick(g0,'meaning','definition','explanation'),simpler:pick(g0,'simpler','synonyms','simple')};
     const v={term:word,meaning:String(g.meaning||''),simpler:String(g.simpler||'')};
     cache.set(key,v);
     if(tipFor===anchor)showTip(anchor,termHtml(v));
   }catch(err){if(tipFor===anchor)showTip(anchor,`<h4>${esc(word)}</h4><p>${err?.code==='rate_limited'?'The free Gemini limit was reached. Try again in a minute.':esc(err?.message||'Could not explain this word. Try again.')}</p>`)}
 });
 
+// Light/dark mode, text size and view, remembered in this browser.
+const store=(k,v)=>{try{v===undefined?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}};
+const read=k=>{try{return localStorage.getItem(k)}catch{return null}};
+const dark=()=>document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+const themeUi=()=>{$('themeLabel').textContent=dark()?'Light mode':'Dark mode'};
+$('theme').addEventListener('click',()=>{const t=dark()?'light':'dark';document.documentElement.dataset.theme=t;store('ct-theme',t);themeUi()});
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',themeUi);themeUi();
+let fs=Math.min(22,Math.max(14,+read('ct-fs')||17));
+const fsUi=()=>{document.documentElement.style.setProperty('--fs',fs+'px');$('fsDown').disabled=fs<=14;$('fsUp').disabled=fs>=22};
+$('fsDown').addEventListener('click',()=>{fs--;store('ct-fs',fs);fsUi()});
+$('fsUp').addEventListener('click',()=>{fs++;store('ct-fs',fs);fsUi()});fsUi();
+let view=read('ct-view')||'both';
+const viewUi=()=>{$('list').className=view==='both'?'':'v-'+view;$('cols').className='cols'+(view==='both'?'':' v-'+view);document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view))};
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.view;store('ct-view',view);viewUi()}));viewUi();
+
 const KEY='case-translator-v1';let snapT=0;
-function snap(){clearTimeout(snapT);snapT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify({src:S.src,style:S.style,lang:S.lang,secs:S.secs.map(s=>({en:s.en,tl:s.st==='busy'?'':s.tl,st:s.st==='busy'?'idle':s.st,msg:s.msg,gl:s.gl||[],lang:s.lang}))}))}catch{}},400)}
+function snap(){clearTimeout(snapT);snapT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify({src:S.src,style:S.style,lang:S.lang,secs:S.secs.map(s=>({en:s.en,tl:s.st==='busy'?'':s.tl,st:s.st==='busy'?'idle':s.st,msg:s.msg,gl:s.gl||[],lang:s.lang,gst:s.gst==='busy'?'':s.gst,gmsg:s.gmsg,gn:s.gn}))}))}catch{}},400)}
 function start(d){
   if(d&&Array.isArray(d.secs))S=d;
   $('src').value=S.src||'';$('style').value=S.style||'formal';S.lang=S.lang||'tl';$('lang').value=S.lang;render();
