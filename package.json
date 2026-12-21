@@ -1,6 +1,0 @@
-{
-  "name": "philippine-case-translator",
-  "private": true,
-  "type": "module",
-  "description": "Translate Philippine court decisions from English to Tagalog and regional languages with the Gemini API."
-}
